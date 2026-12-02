@@ -34,7 +34,7 @@ Split the vector into P chunks and arrange the ranks in a ring.
 
 | Phase | What | Tools |
 |---|---|---|
-| 1. CPU collectives | Naive, binomial tree, recursive doubling and ring, using **only MPI point-to-point calls**; verified against `MPI_Allreduce` | C, MPI |
+| 1. CPU collectives | Naive, recursive doubling and ring, using **only MPI point-to-point calls**; verified against `MPI_Allreduce` | C, MPI |
 | 2. Cost model | Measure latency α, inverse bandwidth β and reduction cost γ on CARC (ping-pong); predict the crossover size n* | C, Python |
 | 3. GPU version | Gradients on the GPU: CUDA kernels for chunk reduction, CUDA streams to overlap copy and compute, CUDA-aware MPI vs host staging, **compare against NCCL** | CUDA, MPI, NCCL |
 | 4. Real training | Plug my all-reduce into a from-scratch data-parallel trainer (ResNet-18 / CIFAR-10) with gradient bucketing; compare with PyTorch DDP | Python, PyTorch |
