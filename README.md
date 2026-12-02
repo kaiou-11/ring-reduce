@@ -1,6 +1,6 @@
 # RingReduce: Bandwidth-Optimal All-Reduce for Distributed Deep Learning
 
-**CSCI596 Final Project (Fall 2026)** · KAI · *Work in progress: preliminary repository*
+**CSCI596 Final Project (Fall 2026)** 
 
 Implementing ring all-reduce from scratch with **MPI + CUDA**, comparing it with the hypercube sum from class and with NVIDIA NCCL, and using it to train a neural network across GPUs.
 
