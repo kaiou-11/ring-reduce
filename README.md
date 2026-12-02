@@ -80,7 +80,6 @@ sbatch slurm/test.slurm   # on CARC Discovery
 - [x] Naive, recursive doubling and ring all-reduce (CPU, MPI point-to-point)
 - [x] Correctness test vs `MPI_Allreduce` (passes for P = 2, 3, 4, 8)
 - [x] Benchmark driver
-- [ ] Binomial tree all-reduce
 - [ ] Ping-pong measurement of α, β; cost-model predictions
 - [ ] Full benchmark sweep on CARC (multi-node) + plots
 - [ ] CUDA version: GPU buffers, reduction kernels, CUDA-aware MPI; NCCL comparison
