@@ -22,6 +22,5 @@ void allreduce_recursive_doubling(float *buf, int n, MPI_Comm comm);
  * Each rank sends ~2n data in total, independent of P (bandwidth-optimal). */
 void allreduce_ring(float *buf, int n, MPI_Comm comm);
 
-/* TODO (week 2): binomial tree reduce + broadcast. */
 
 #endif

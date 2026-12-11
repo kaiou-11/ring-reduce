@@ -1,6 +1,7 @@
 /* Microbenchmark: time each algorithm over message sizes, print CSV.
  * Run: mpirun -np 8 ./build/bench_allreduce > results/bench_P8.csv
- * Columns: algo,P,bytes,time_us (median of REPS),busbw_GBps
+ * Optional arg: max message size in bytes (default 64 MB).
+ * Columns: algo,P,bytes,time_us (median),busbw_GBps
  * Bus bandwidth = 2(P-1)/P * bytes / time, the standard all-reduce metric. */
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,11 +29,12 @@ int main(int argc, char **argv)
 
     float *buf = malloc(max_bytes), *out = malloc(max_bytes);
     double t[REPS];
-    for (long bytes = 8; bytes <= max_bytes; bytes *= 4) {
+    for (long bytes = 8; bytes <= max_bytes; bytes *= 2) {
         int n = (int)(bytes / sizeof(float));
+        int reps = bytes > (1L << 20) ? 5 : REPS;
         for (int a = 0; a < 4; a++) {
             if (a == 1 && !pow2) continue;
-            for (int r = 0; r < REPS; r++) {
+            for (int r = 0; r < reps; r++) {
                 for (int i = 0; i < n; i++) buf[i] = 1.0f;
                 MPI_Barrier(MPI_COMM_WORLD);
                 double t0 = MPI_Wtime();
@@ -44,8 +46,8 @@ int main(int argc, char **argv)
                 MPI_Allreduce(&dt, &slowest, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
                 t[r] = slowest;
             }
-            qsort(t, REPS, sizeof(double), cmp);
-            double med = t[REPS / 2];
+            qsort(t, reps, sizeof(double), cmp);
+            double med = t[reps / 2];
             if (rank == 0)
                 printf("%s,%d,%ld,%.2f,%.3f\n", names[a], P, bytes, med * 1e6,
                        2.0 * (P - 1) / P * bytes / med / 1e9);
